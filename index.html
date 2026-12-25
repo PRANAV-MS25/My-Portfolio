@@ -1,225 +1,981 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-accent="amber">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Pranav Matham — Software Engineer, Python Full-Stack Developer and AI/ML builder.">
-<meta name="theme-color" content="#0a0c12">
-<title>Pranav Matham — Software Engineer | Full Stack & AI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090c12">
+  <meta name="description" content="Pranav Matham — B.E. Computer Science graduate, Python full-stack developer, and AI/ML builder.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pranav Matham | Software Developer">
+  <meta property="og:description" content="Python, backend engineering, full-stack applications, and AI systems.">
+  <meta property="og:url" content="https://my-portfolio-eta-six-36.vercel.app/">
+
+  <title>Pranav Matham | Software Developer · Python · AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    // Leave empty for local development.
+    // Add your deployed FastAPI URL after deploying the backend.
+    window.PORTFOLIO_API_BASE = window.PORTFOLIO_API_BASE || "";
+  </script>
+
+  <script src="script.js" defer></script>
 </head>
-<body>
-<div class="progress" id="progress"></div>
-<canvas id="bg" aria-hidden="true"></canvas>
 
-<header class="site-header">
-  <a class="brand" href="#top" aria-label="Pranav Matham, home">pranav<span>.dev</span></a>
-  <nav class="nav" id="nav" aria-label="Primary">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#stack">Stack</a>
-    <a href="#experience">Experience</a>
-    <a href="#interests">Interests</a>
-    <a href="Pranav_Matham_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
-    <a href="#contact" class="nav-cta">Let's Connect</a>
-  </nav>
-  <div class="head-tools">
-    <div class="swatches" role="group" aria-label="Accent colour">
-      <button data-accent="amber" aria-label="Amber" title="Amber"></button>
-      <button data-accent="ice" aria-label="Ice" title="Ice"></button>
-      <button data-accent="rose" aria-label="Rose" title="Rose"></button>
+<body data-season="winter">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="scroll-progress" id="progress"></div>
+
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="seasonCanvas" aria-hidden="true"></canvas>
+
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+
+  <header class="site-header" id="top">
+
+    <a class="brand" href="#top" aria-label="Pranav Matham home">
+      <span class="brand-mark">P</span>
+      <span>pranav<span class="brand-muted">.dev</span></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#stack">Stack</a>
+      <a href="#experience">Journey</a>
+      <a href="#contact" class="nav-contact">Let's talk <span>↗</span></a>
+
+    </nav>
+
+    <div class="header-actions">
+
+      <div class="accent-switch" role="group" aria-label="Choose accent colour">
+
+        <button type="button" data-accent="amber" aria-label="Amber accent" title="Amber"></button>
+
+        <button type="button" data-accent="ice" aria-label="Ice accent" title="Ice"></button>
+
+        <button type="button" data-accent="rose" aria-label="Rose accent" title="Rose"></button>
+
+      </div>
+
+      <button class="icon-button command-trigger" id="openPalette" type="button" aria-label="Open command palette">
+        ⌘ K
+      </button>
+
+      <button class="icon-button menu-trigger" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+      </button>
+
     </div>
-    <button class="kbd-btn" id="openPalette" aria-label="Open command palette">⌘K</button>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+
+    <section class="hero section-shell" aria-labelledby="heroTitle">
+
+      <div class="hero-copy reveal">
+
+        <div class="availability">
+          <span class="availability-dot"></span>
+          Open to software engineering opportunities
+        </div>
+
+        <p class="eyebrow">B.E. Computer Science · Class of 2026</p>
+
+        <h1 id="heroTitle">
+          I turn complex ideas into
+          <span class="gradient-text">useful software.</span>
+        </h1>
+
+        <p class="hero-description">
+          I'm Pranav — a Python-focused full-stack developer interested in
+          backend systems, thoughtful product experiences, and practical
+          AI/ML applications.
+        </p>
+
+        <div class="hero-actions">
+
+          <a class="button button-primary" href="#projects">
+            Explore my work <span>↓</span>
+          </a>
+
+          <a class="button button-secondary"
+             href="Pranav_Matham_Resume.pdf"
+             target="_blank"
+             rel="noopener">
+            View résumé <span>↗</span>
+          </a>
+
+        </div>
+
+        <div class="social-row">
+
+          <a href="https://github.com/PRANAV-MS25"
+             target="_blank" rel="noopener">
+            GitHub <span>↗</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/pranav-matham/"
+             target="_blank" rel="noopener">
+            LinkedIn <span>↗</span>
+          </a>
+
+          <a href="mailto:mathampranav@gmail.com">
+            Email <span>↗</span>
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- SEASONAL WEATHER + TERMINAL -->
+
+      <div class="hero-side reveal reveal-delay-1">
+
+        <article class="season-card"
+                 aria-live="polite"
+                 aria-label="Automatically changing seasonal atmosphere">
+
+          <div class="season-card-top">
+
+            <span class="live-indicator">
+              <i></i> LIVE PORTFOLIO ATMOSPHERE
+            </span>
+
+            <span class="season-date" id="seasonDate">
+              DEC 2026
+            </span>
+
+          </div>
+
+          <div class="season-main">
+
+            <div class="season-symbol" id="seasonSymbol" aria-hidden="true">
+              ❄
+            </div>
+
+            <div>
+
+              <p class="season-overline" id="seasonOverline">
+                THE CURRENT SEASON
+              </p>
+
+              <h2 id="seasonTitle">Winter mode</h2>
+
+              <p class="season-copy" id="seasonDescription">
+                A quiet winter scene with soft snowfall.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="season-footer">
+
+            <span id="seasonMood">Snowfall · Calm · Focus</span>
+
+            <span class="season-location">Asia/Kolkata</span>
+
+          </div>
+
+          <div class="season-note">
+            Calendar-based visual theme · changes automatically through the year
+          </div>
+
+        </article>
+
+        <!-- INTERACTIVE TERMINAL -->
+
+        <article class="terminal-card" aria-label="Interactive developer terminal">
+
+          <div class="terminal-header">
+
+            <div class="terminal-lights">
+              <i></i><i></i><i></i>
+            </div>
+
+            <span>pranav@dev-machine:~</span>
+
+            <button id="copyEmail" type="button">
+              copy email
+            </button>
+
+          </div>
+
+          <div class="terminal-output" id="terminalOutput" aria-live="polite">
+
+            <p class="terminal-muted">
+              Booting portfolio environment…
+            </p>
+
+            <p>
+              <span class="terminal-prompt">$</span>
+              <span class="terminal-accent">whoami</span>
+            </p>
+
+            <p>Pranav Matham · Python / Full Stack / AI</p>
+
+          </div>
+
+          <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+
+            <label for="terminalInput">$</label>
+
+            <input
+              id="terminalInput"
+              name="command"
+              type="text"
+              spellcheck="false"
+              placeholder="Try help, projects, stack…"
+              aria-label="Enter a terminal command"
+            >
+
+          </form>
+
+          <div class="terminal-shortcuts">
+
+            <span>TRY</span>
+
+            <button type="button" data-command="help">help</button>
+
+            <button type="button" data-command="projects">projects</button>
+
+            <button type="button" data-command="season">season</button>
+
+          </div>
+
+        </article>
+
+      </div>
+
+      <div class="hero-bottom-line">
+
+        <span>01 / INTRODUCTION</span>
+
+        <span>SCROLL TO EXPLORE <b>↓</b></span>
+
+        <span>BUILT WITH CURIOSITY</span>
+
+      </div>
+
+    </section>
+
+    <!-- TECHNOLOGY STRIP -->
+
+    <section class="trust-strip" aria-label="Areas of focus">
+
+      <span>PYTHON DEVELOPMENT</span>
+      <b>✳</b>
+
+      <span>BACKEND ENGINEERING</span>
+      <b>✳</b>
+
+      <span>FULL-STACK APPLICATIONS</span>
+      <b>✳</b>
+
+      <span>AI / COMPUTER VISION</span>
+      <b>✳</b>
+
+      <span>API DESIGN</span>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="section-shell section-block" id="about">
+
+      <div class="section-heading reveal">
+
+        <p class="section-index">01 — ABOUT</p>
+
+        <div>
+
+          <h2>
+            Engineering with
+            <span class="gradient-text">intent.</span>
+          </h2>
+
+          <p class="section-intro">
+            A little about the person behind the commits.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="about-layout">
+
+        <article class="about-feature panel reveal">
+
+          <span class="corner-label">THE DEVELOPER</span>
+
+          <h3>
+            Curious by default.<br>
+            <span class="muted-heading">Practical by design.</span>
+          </h3>
+
+          <p>
+            I'm a 2026 B.E. Computer Science and Engineering graduate from
+            SJB Institute of Technology, Bengaluru. I enjoy taking a problem
+            from its first sketch to a working application — shaping the
+            data model, building the API, connecting the interface, and
+            refining the experience.
+          </p>
+
+          <p>
+            My strongest interests are Python development, backend engineering,
+            and AI-enabled applications. I value readable code, clear
+            communication, and solutions that are useful beyond a demo.
+          </p>
+
+          <div class="about-signoff">
+
+            <span class="signature-mark">PM</span>
+
+            <span>
+              Pranav Matham
+              <small>Bengaluru, India</small>
+            </span>
+
+          </div>
+
+        </article>
+
+        <div class="about-points">
+
+          <article class="point-card panel reveal reveal-delay-1">
+
+            <span class="point-number">A.</span>
+
+            <div>
+              <h3>Backend first</h3>
+              <p>
+                REST APIs, data modelling, authentication flows,
+                and reliable application logic.
+              </p>
+            </div>
+
+            <span class="point-symbol">⌘</span>
+
+          </article>
+
+          <article class="point-card panel reveal reveal-delay-2">
+
+            <span class="point-number">B.</span>
+
+            <div>
+              <h3>Full-stack thinking</h3>
+              <p>
+                Connecting user-facing experiences to maintainable
+                services and databases.
+              </p>
+            </div>
+
+            <span class="point-symbol">↗</span>
+
+          </article>
+
+          <article class="point-card panel reveal reveal-delay-3">
+
+            <span class="point-number">C.</span>
+
+            <div>
+              <h3>Applied AI</h3>
+              <p>
+                Exploring computer vision and machine learning
+                through practical projects.
+              </p>
+            </div>
+
+            <span class="point-symbol">✳</span>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section class="section-shell section-block" id="projects">
+
+      <div class="section-heading reveal">
+
+        <p class="section-index">02 — SELECTED WORK</p>
+
+        <div>
+
+          <h2>
+            Things I've
+            <span class="gradient-text">built.</span>
+          </h2>
+
+          <p class="section-intro">
+            A selection of software, systems, and applied AI work.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="project-toolbar reveal">
+
+        <div class="project-filters" role="group" aria-label="Filter projects">
+
+          <button class="filter-button active" data-filter="all" type="button">
+            All work <span>05</span>
+          </button>
+
+          <button class="filter-button" data-filter="ai" type="button">
+            AI / Vision
+          </button>
+
+          <button class="filter-button" data-filter="software" type="button">
+            Applications
+          </button>
+
+          <button class="filter-button" data-filter="systems" type="button">
+            Systems
+          </button>
+
+        </div>
+
+        <span class="project-count" id="projectCount">
+          Loading projects…
+        </span>
+
+      </div>
+
+      <div class="projects-grid" id="projectsGrid" aria-live="polite">
+
+        <div class="project-loading panel">
+          Loading project catalogue…
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TECH STACK -->
+
+    <section class="section-shell section-block" id="stack">
+
+      <div class="section-heading reveal">
+
+        <p class="section-index">03 — TOOLKIT</p>
+
+        <div>
+
+          <h2>
+            Tools for the
+            <span class="gradient-text">job.</span>
+          </h2>
+
+          <p class="section-intro">
+            Technologies I've used across coursework, internships, and projects.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="skills-layout">
+
+        <article class="skills-feature panel reveal">
+
+          <div class="skills-orbit">
+            <span>&lt;/&gt;</span>
+            <i></i>
+            <i></i>
+          </div>
+
+          <p class="eyebrow">HOW I APPROACH THE STACK</p>
+
+          <h3>
+            Choose the right tool.<br>
+            Understand the trade-offs.
+          </h3>
+
+          <p>
+            I focus on building strong fundamentals and using frameworks
+            to solve actual engineering problems.
+          </p>
+
+        </article>
+
+        <div class="skills-groups">
+
+          <article class="skill-group panel reveal">
+
+            <div class="skill-heading">
+              <span>01</span>
+              <h3>Languages</h3>
+            </div>
+
+            <div class="skill-tags">
+              <span>Python</span>
+              <span>JavaScript</span>
+              <span>SQL</span>
+              <span>C</span>
+              <span>C++ basics</span>
+            </div>
+
+          </article>
+
+          <article class="skill-group panel reveal reveal-delay-1">
+
+            <div class="skill-heading">
+              <span>02</span>
+              <h3>Frameworks & APIs</h3>
+            </div>
+
+            <div class="skill-tags">
+              <span>Django</span>
+              <span>FastAPI</span>
+              <span>Flask</span>
+              <span>React</span>
+              <span>Node.js</span>
+              <span>REST APIs</span>
+            </div>
+
+          </article>
+
+          <article class="skill-group panel reveal reveal-delay-2">
+
+            <div class="skill-heading">
+              <span>03</span>
+              <h3>AI / Data</h3>
+            </div>
+
+            <div class="skill-tags">
+              <span>TensorFlow</span>
+              <span>OpenCV</span>
+              <span>EfficientNet</span>
+              <span>Pandas</span>
+              <span>NumPy</span>
+              <span>Plotly</span>
+            </div>
+
+          </article>
+
+          <article class="skill-group panel reveal reveal-delay-3">
+
+            <div class="skill-heading">
+              <span>04</span>
+              <h3>Databases & Tools</h3>
+            </div>
+
+            <div class="skill-tags">
+              <span>SQLite</span>
+              <span>Firebase</span>
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>Postman</span>
+              <span>Linux</span>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- EXPERIENCE -->
+
+    <section class="section-shell section-block" id="experience">
+
+      <div class="section-heading reveal">
+
+        <p class="section-index">04 — THE JOURNEY</p>
+
+        <div>
+
+          <h2>
+            Learning by
+            <span class="gradient-text">building.</span>
+          </h2>
+
+          <p class="section-intro">
+            Education and hands-on experience so far.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="timeline">
+
+        <article class="timeline-entry reveal">
+
+          <div class="timeline-date">AUG 2026 — PRESENT</div>
+
+          <div class="timeline-marker"></div>
+
+          <div class="timeline-card panel">
+
+            <span class="timeline-type">INTERNSHIP</span>
+
+            <h3>Software Development Intern</h3>
+
+            <p class="timeline-company">
+              Vectora Ventures · Bengaluru
+            </p>
+
+            <p>
+              Working on software development tasks across backend
+              and application workflows.
+            </p>
+
+            <div class="skill-tags">
+              <span>Software Development</span>
+              <span>Backend</span>
+              <span>Application Engineering</span>
+            </div>
+
+          </div>
+
+        </article>
+
+        <article class="timeline-entry reveal reveal-delay-1">
+
+          <div class="timeline-date">JAN 2026 — JUN 2026</div>
+
+          <div class="timeline-marker"></div>
+
+          <div class="timeline-card panel">
+
+            <span class="timeline-type">INTERNSHIP / TRAINING</span>
+
+            <h3>Python Full-Stack Developer Intern</h3>
+
+            <p class="timeline-company">
+              Test Yantra · PySpiders · Bengaluru
+            </p>
+
+            <p>
+              Worked through Python full-stack development training
+              and application exercises involving web frameworks,
+              relational databases, and frontend integration.
+            </p>
+
+            <div class="skill-tags">
+              <span>Python</span>
+              <span>Django</span>
+              <span>SQL</span>
+              <span>JavaScript</span>
+            </div>
+
+          </div>
+
+        </article>
+
+        <article class="timeline-entry reveal reveal-delay-2">
+
+          <div class="timeline-date">2022 — JUN 2026</div>
+
+          <div class="timeline-marker"></div>
+
+          <div class="timeline-card panel">
+
+            <span class="timeline-type">EDUCATION</span>
+
+            <h3>B.E. — Computer Science & Engineering</h3>
+
+            <p class="timeline-company">
+              SJB Institute of Technology · Bengaluru
+            </p>
+
+            <p>
+              Built a foundation in computer science, software development,
+              databases, operating systems, and artificial intelligence.
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- INTERESTS -->
+
+    <section class="section-shell section-block interests-section" id="interests">
+
+      <div class="section-heading reveal">
+
+        <p class="section-index">05 — OUTSIDE THE EDITOR</p>
+
+        <div>
+
+          <h2>
+            More than
+            <span class="gradient-text">code.</span>
+          </h2>
+
+          <p class="section-intro">
+            The interests that keep me curious and balanced.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="interests-grid" id="interestsGrid"></div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="section-shell contact-section" id="contact">
+
+      <div class="contact-panel panel reveal">
+
+        <div class="contact-copy">
+
+          <p class="section-index">06 — LET'S CONNECT</p>
+
+          <h2>
+            Have a problem<br>
+            worth <span class="gradient-text">solving?</span>
+          </h2>
+
+          <p>
+            I'm open to software engineering opportunities,
+            meaningful collaborations, and conversations about
+            building useful products.
+          </p>
+
+          <div class="contact-direct">
+
+            <span>DIRECT LINE</span>
+
+            <a href="mailto:mathampranav@gmail.com">
+              mathampranav@gmail.com <b>↗</b>
+            </a>
+
+          </div>
+
+        </div>
+
+        <form class="contact-form" id="contactForm">
+
+          <label for="contactName">Your name</label>
+
+          <input
+            id="contactName"
+            name="name"
+            type="text"
+            maxlength="80"
+            placeholder="Name"
+            required
+          >
+
+          <label for="contactEmail">Email address</label>
+
+          <input
+            id="contactEmail"
+            name="email"
+            type="email"
+            maxlength="254"
+            placeholder="you@example.com"
+            required
+          >
+
+          <label for="contactMessage">
+            What would you like to discuss?
+          </label>
+
+          <textarea
+            id="contactMessage"
+            name="message"
+            rows="4"
+            maxlength="4000"
+            minlength="10"
+            placeholder="A little context goes a long way…"
+            required
+          ></textarea>
+
+          <input
+            class="honeypot"
+            type="text"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          >
+
+          <button class="button button-primary submit-button" type="submit">
+            <span>Send message</span>
+            <b>↗</b>
+          </button>
+
+          <p class="form-status" id="formStatus" role="status" aria-live="polite">
+            Your message will be sent securely through the portfolio backend.
+          </p>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <a class="brand" href="#top">
+      <span class="brand-mark">P</span>
+      <span>pranav<span class="brand-muted">.dev</span></span>
+    </a>
+
+    <span>
+      © <span id="footerYear">2026</span>
+      Pranav Matham. Built with curiosity.
+    </span>
+
+    <a href="#top">Back to top ↑</a>
+
+  </footer>
+
+  <!-- WALKING CAT -->
+
+  <div
+    class="walking-cat"
+    id="walkingCat"
+    role="button"
+    tabindex="0"
+    aria-label="A small portfolio cat. Press to say hello."
+  >
+
+    <div class="cat-bubble" id="catBubble">
+      pspsps... 🐾
+    </div>
+
+    <img
+      src="assets/cat/cat_00.png"
+      alt=""
+      id="catSprite"
+      draggable="false"
+    >
+
+    <span class="cat-emoji" aria-hidden="true">🐈</span>
+
   </div>
-</header>
 
-<main id="top">
-  <section class="hero">
-    <div class="hero-copy reveal">
-      <p class="status"><span class="status-dot"></span>Open to software engineering roles</p>
-      <h1>Architecting intelligent <em>software &amp; AI systems.</em></h1>
-      <p class="hero-text">I'm Pranav, a 2026 Computer Science graduate and Python full-stack developer specializing in scalable backend architectures, APIs, and computer vision AI solutions.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">Explore Projects ↓</a>
-        <a class="btn btn-ghost" href="Pranav_Matham_Resume.pdf" target="_blank" rel="noopener">Get Resume ↗</a>
-        <a class="btn btn-ghost" href="mailto:mathampranav@gmail.com">Direct Email ✉</a>
-      </div>
-      <div class="quick-links">
-        <a href="https://github.com/PRANAV-MS25" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/pranav-matham/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="mailto:mathampranav@gmail.com">mathampranav@gmail.com</a>
-      </div>
-    </div>
+  <!-- PROJECT DETAIL MODAL -->
 
-    <div class="hero-panel reveal delay-1">
-      <div class="terminal" id="terminal">
-        <div class="terminal-bar">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span>pranav@obsidian-core:~</span>
-          <button id="copyEmail" title="Copy email">copy email</button>
+  <div class="project-modal" id="projectModal" aria-hidden="true">
+
+    <div class="modal-backdrop" data-close-modal></div>
+
+    <article
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+      <button
+        class="modal-close"
+        id="modalClose"
+        type="button"
+        aria-label="Close project details"
+      >
+        ×
+      </button>
+
+      <p class="eyebrow" id="modalEyebrow">PROJECT DETAILS</p>
+
+      <h2 id="modalTitle">Project title</h2>
+
+      <p id="modalDescription"></p>
+
+      <div class="modal-detail-grid">
+
+        <div>
+          <span>MY CONTRIBUTION</span>
+          <strong id="modalRole"></strong>
         </div>
-        <div class="terminal-body" id="termBody" aria-live="polite"></div>
-        <div class="term-hint">try
-          <button data-cmd="help">help</button><button data-cmd="projects">projects</button><button data-cmd="sudo hire-me">sudo hire-me</button>
-        </div>
-      </div>
-      <div class="stats">
-        <div><strong>1.5 mo</strong><span>Vectora Ventures intern</span></div>
-        <div><strong>6 mo</strong><span>Full-stack experience</span></div>
-        <div><strong>5+</strong><span>Featured builds</span></div>
-      </div>
-    </div>
-  </section>
 
-  <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee" id="marquee">
-      <span>Python</span><b>✦</b><span>Django</span><b>✦</b><span>FastAPI</span><b>✦</b><span>React</span><b>✦</b>
-      <span>SQL / SQLite</span><b>✦</b><span>Computer Vision</span><b>✦</b><span>Machine Learning</span><b>✦</b><span>Docker &amp; Git</span><b>✦</b>
-    </div>
+        <div>
+          <span>TECHNOLOGY</span>
+          <div class="skill-tags" id="modalTags"></div>
+        </div>
+
+        <div class="modal-wide">
+          <span>IMPLEMENTATION FLOW</span>
+          <div class="pipeline" id="modalPipeline"></div>
+        </div>
+
+      </div>
+
+      <a
+        class="modal-github"
+        id="modalGithub"
+        href="#"
+        target="_blank"
+        rel="noopener"
+      >
+        View repository ↗
+      </a>
+
+    </article>
+
   </div>
 
-  <section id="about" class="section">
-    <div class="section-heading reveal"><p class="kicker">About</p><h2>System background</h2></div>
-    <div class="about-grid">
-      <article class="card about-card reveal">
-        <h3>Engineering with precision &amp; scale.</h3>
-        <p>Graduating with a B.E. in Computer Science &amp; Engineering from SJB Institute of Technology, my development ethos centers on clean architecture, optimized database queries, and robust API endpoints. Whether building asynchronous web services with FastAPI or training computer vision models, I build from the ground up.</p>
-        <p>Currently scaling backend workflows and full-stack deliverables as a Software Intern at Vectora Ventures.</p>
-      </article>
-      <article class="card mini reveal delay-1"><h3>Backend Architecture</h3><p>Designing secure REST APIs, authentication pipelines, and optimized relational schemas.</p></article>
-      <article class="card mini reveal delay-2"><h3>AI &amp; Vision</h3><p>Deploying CNN image processing models, OpenCV utilities, and Grad-CAM visualizations.</p></article>
-      <article class="card mini reveal delay-3"><h3>Full-Stack Delivery</h3><p>Integrating React frontend clients seamlessly with high-performance Python servers.</p></article>
-    </div>
-  </section>
+  <!-- COMMAND PALETTE -->
 
-  <section id="projects" class="section">
-    <div class="section-heading reveal"><p class="kicker">Projects</p><h2>Featured builds</h2></div>
-    <div class="project-filter reveal" role="group" aria-label="Filter projects">
-      <button class="filter active" data-filter="all">All Systems</button>
-      <button class="filter" data-filter="ai">AI / Vision</button>
-      <button class="filter" data-filter="software">Software &amp; Web</button>
-      <button class="filter" data-filter="systems">Real-Time Systems</button>
-    </div>
-    <div class="projects-grid" id="projectsGrid"></div>
-    <noscript><p class="kicker">Enable JavaScript to see the project cards.</p></noscript>
-  </section>
+  <div class="command-palette" id="commandPalette" aria-hidden="true">
 
-  <section id="stack" class="section">
-    <div class="section-heading reveal"><p class="kicker">Stack</p><h2>Technical stack</h2></div>
-    <div class="stack-layout">
-      <div class="card stack-feature reveal">
-        <div class="orbit"><span>&lt;/&gt;</span><i></i><i></i></div>
-        <h3>Rigorous foundations</h3>
-        <p>Grounded in core computer science principles, enabling rapid mastery of modern frameworks, data structures, and database optimization.</p>
+    <div class="palette-dialog" role="dialog" aria-label="Portfolio command palette">
+
+      <div class="palette-search">
+
+        <span>⌘ K</span>
+
+        <input
+          id="paletteInput"
+          type="text"
+          placeholder="Jump to a section or action…"
+          autocomplete="off"
+          aria-label="Search portfolio actions"
+        >
+
+        <kbd>ESC</kbd>
+
       </div>
-      <div class="stack-list">
-        <div class="card stack-row reveal"><span>Programming languages</span><strong>Python · JavaScript · C · C++</strong></div>
-        <div class="card stack-row reveal delay-1"><span>Frameworks &amp; APIs</span><strong>Django · FastAPI · Flask · React · Node.js</strong></div>
-        <div class="card stack-row reveal delay-2"><span>AI / ML &amp; vision</span><strong>TensorFlow · PyTorch · OpenCV · EfficientNet</strong></div>
-        <div class="card stack-row reveal delay-3"><span>Databases &amp; tooling</span><strong>SQL · SQLite · Git · GitHub · Docker · VS Code</strong></div>
+
+      <ul id="paletteResults"></ul>
+
+      <div class="palette-hint">
+        Navigate with ↑ ↓ · Enter to select
       </div>
+
     </div>
-  </section>
 
-  <section id="experience" class="section">
-    <div class="section-heading reveal"><p class="kicker">Experience</p><h2>Professional journey</h2></div>
-    <div class="timeline">
-      <article class="timeline-item reveal">
-        <div class="timeline-date">August 2026 – Present</div>
-        <div class="card timeline-content">
-          <span class="chip">Current role</span>
-          <h3>Software Engineer Intern</h3>
-          <p class="company">Vectora Ventures Private Limited · Bengaluru</p>
-          <p>Developing backend service architectures, API routes, and scalable full-stack web solutions in a collaborative engineering team.</p>
-          <div class="tags"><span>Python</span><span>Software Engineering</span><span>Full-Stack APIs</span></div>
-        </div>
-      </article>
-      <article class="timeline-item reveal delay-1">
-        <div class="timeline-date">Jan 2026 – June 2026</div>
-        <div class="card timeline-content">
-          <span class="chip">Internship</span>
-          <h3>Python Full-Stack Developer Intern</h3>
-          <p class="company">QSpiders / PYSPIDERS — Test Yantra Software Solutions · Bengaluru</p>
-          <p>Intensive training and project execution covering Python full-stack engineering, Django frameworks, and advanced SQL relational databases.</p>
-          <div class="tags"><span>Python</span><span>Django</span><span>SQL</span><span>JavaScript</span></div>
-        </div>
-      </article>
-      <article class="timeline-item reveal delay-2">
-        <div class="timeline-date">Nov 2022 – June 2026</div>
-        <div class="card timeline-content">
-          <span class="chip">Education</span>
-          <h3>B.E. in Computer Science &amp; Engineering</h3>
-          <p class="company">SJB Institute of Technology · Bengaluru (USN: 1JB22CS072)</p>
-          <p>Graduated with strong academic foundation in operating systems, algorithms, software engineering, and artificial intelligence.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="interests" class="section">
-    <div class="section-heading reveal"><p class="kicker">Beyond code</p><h2>Hobbies &amp; interests</h2></div>
-    <div class="interests-grid" id="interestsGrid"></div>
-  </section>
-
-  <section id="contact" class="section">
-    <div class="card contact reveal">
-      <div>
-        <p class="kicker">Get in touch</p>
-        <h2>Ready to build something exceptional?</h2>
-        <p>Whether you have a software engineering role, a Python/full-stack opportunity, or an AI project, my inbox is open.</p>
-      </div>
-      <div class="contact-actions">
-        <a class="contact-email" href="mailto:mathampranav@gmail.com">mathampranav@gmail.com <span>↗</span></a>
-        <a href="https://www.linkedin.com/in/pranav-matham/" target="_blank" rel="noopener">LinkedIn Profile <span>↗</span></a>
-        <a href="https://github.com/PRANAV-MS25" target="_blank" rel="noopener">GitHub Repositories <span>↗</span></a>
-        <a href="Pranav_Matham_Resume.pdf" target="_blank" rel="noopener">Download Resume PDF <span>↗</span></a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <span>© 2026 Pranav Matham. Engineered with precision.</span>
-  <span>Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> to jump anywhere.</span>
-  <a href="#top">Back to top ↑</a>
-</footer>
-
-<!-- Cat -->
-<div class="walking-cat" id="walkingCat" role="button" tabindex="0" aria-label="Portfolio cat. Press to pet.">
-  <div class="cat-bubble" id="catBubble">pspsps... 🐾</div>
-  <div class="cat-shadow"></div>
-  <img class="cat-sprite" id="catSprite" src="assets/cat/cat_00.png" alt="" draggable="false">
-  <span class="cat-emoji" id="catEmoji" aria-hidden="true">🐈</span>
-</div>
-
-<!-- Project modal -->
-<div class="modal" id="projectModal" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-    <span class="kicker" id="modalKicker"></span>
-    <h2 id="modalTitle"></h2>
-    <p id="modalDesc"></p>
-    <div class="modal-grid">
-      <div class="wide"><span>Tech stack &amp; pipeline</span><div class="pipe" id="modalPipeline"></div></div>
-      <div><span>Primary contribution</span><strong id="modalRole"></strong></div>
-      <div><span>Source</span><a id="modalGit" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </div>
-  </article>
-</div>
-
-<!-- Command palette -->
-<div class="palette" id="palette" aria-hidden="true">
-  <div class="palette-box" role="dialog" aria-label="Command palette">
-    <input id="palInput" placeholder="Jump to a section, project or link…" autocomplete="off" aria-label="Search commands">
-    <ul id="palList"></ul>
   </div>
-</div>
 
-<script src="script.js"></script>
 </body>
 </html>
