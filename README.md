@@ -238,7 +238,7 @@ Email / Resume / Social Links
 
 ## 🌐 Live Portfolio
 
-**Portfolio:** [my-portfolio-eta-six-36.vercel.app](https://pranav-matham-portfolio.onrender.com)
+**Portfolio:** [my-portfolio-app](https://pranav-matham-portfolio.onrender.com)
 
 **GitHub Repository:** [github.com/PRANAV-MS25/My-Portfolio](https://github.com/PRANAV-MS25/My-Portfolio)
 
