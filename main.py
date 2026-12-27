@@ -17,12 +17,14 @@ Endpoints:
 import os
 import re
 import time
-import smtplib
+import json
+
+from urllib.error import HTTPError, URLError
+from urllib.request import Request as URLRequest, urlopen
 import calendar
 
 from collections import defaultdict, deque
 from datetime import datetime
-from email.message import EmailMessage
 from pathlib import Path
 from threading import Lock
 from typing import Any
@@ -563,7 +565,6 @@ RATE_LIMIT = 5
 
 RATE_WINDOW = 600
 
-
 def check_rate_limit(client_ip: str):
 
     now = time.monotonic()
@@ -587,114 +588,84 @@ def check_rate_limit(client_ip: str):
 
 
 # ==================================================
-# 12. EMAIL CONFIGURATION
+# 12. EMAIL CONFIGURATION — RESEND API
 # ==================================================
+
 
 def send_contact_email(payload: ContactPayload):
 
-    host = os.getenv("SMTP_HOST")
+    api_key = os.getenv("RESEND_API_KEY")
+    sender = os.getenv("RESEND_FROM_EMAIL")
+    recipient = os.getenv("CONTACT_TO_EMAIL", PROFILE["email"])
 
-    port = int(os.getenv("SMTP_PORT", "465"))
-
-    username = os.getenv("SMTP_USER")
-
-    password = os.getenv("SMTP_PASSWORD")
-
-    sender = os.getenv("SMTP_FROM_EMAIL", username or "")
-
-    recipient = os.getenv(
-        "CONTACT_TO_EMAIL",
-        PROFILE["email"]
-    )
-
-    if not all([
-        host,
-        username,
-        password,
-        sender,
-        recipient
-    ]):
-
+    if not all([api_key, sender, recipient]):
         raise HTTPException(
             status_code=503,
-            detail=(
-                "Email service is not configured. "
-                "Please email mathampranav@gmail.com directly."
-            )
+            detail="Email service is not configured."
         )
-
-    email_message = EmailMessage()
 
     clean_name = " ".join(payload.name.split())
 
-    email_message["Subject"] = (
-        f"Portfolio enquiry from {clean_name}"
-    )
+    email_payload = {
+        "from": sender,
+        "to": [recipient],
+        "subject": f"Portfolio enquiry from {clean_name}",
+        "reply_to": payload.email,
+        "text": (
+            "New message from your portfolio.\n\n"
+            f"Name: {clean_name}\n"
+            f"Email: {payload.email}\n\n"
+            f"Message:\n{payload.message}"
+        )
+    }
 
-    email_message["From"] = sender
-
-    email_message["To"] = recipient
-
-    email_message["Reply-To"] = payload.email
-
-    email_message.set_content(
-        f"""
-New message from Pranav's portfolio.
-
-Name: {clean_name}
-
-Email: {payload.email}
-
-Message:
-
-{payload.message}
-"""
+    request = URLRequest(
+        "https://api.resend.com/emails",
+        data=json.dumps(email_payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json"
+        },
+        method="POST"
     )
 
     try:
+        with urlopen(request, timeout=15) as response:
+            result = json.loads(
+                response.read().decode("utf-8")
+            )
 
-        if port == 465:
+            print(
+                "Resend email accepted:",
+                result.get("id", "No ID returned")
+            )
 
-            with smtplib.SMTP_SSL(
-                host,
-                port,
-                timeout=15
-            ) as server:
-
-                server.login(username, password)
-
-                server.send_message(email_message)
-
-        else:
-
-            with smtplib.SMTP(
-                host,
-                port,
-                timeout=15
-            ) as server:
-
-                server.ehlo()
-
-                server.starttls()
-
-                server.ehlo()
-
-                server.login(username, password)
-
-                server.send_message(email_message)
-
-    except (OSError, smtplib.SMTPException) as error:
+    except HTTPError as error:
+        details = error.read().decode(
+            "utf-8",
+            errors="replace"
+        )
 
         print(
-            "Email delivery failed:",
+            f"Resend API error ({error.code}):",
+            details[:500]
+        )
+
+        raise HTTPException(
+            status_code=502,
+            detail="Email delivery failed. Please email me directly."
+        ) from error
+
+    except (URLError, TimeoutError, OSError) as error:
+        print(
+            "Resend connection failed:",
             type(error).__name__
         )
 
         raise HTTPException(
             status_code=502,
-            detail="Email delivery failed. Please contact me directly."
+            detail="Email service is temporarily unavailable."
         ) from error
-
 
 # ==================================================
 # 13. CONTACT API
