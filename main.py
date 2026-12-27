@@ -23,11 +23,14 @@ import calendar
 from collections import defaultdict, deque
 from datetime import datetime
 from email.message import EmailMessage
+from pathlib import Path
 from threading import Lock
 from typing import Any
 from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
@@ -43,6 +46,7 @@ app = FastAPI(
 )
 
 TIMEZONE = ZoneInfo("Asia/Kolkata")
+BASE_DIR = Path(__file__).resolve().parent
 
 
 # ==================================================
@@ -410,14 +414,9 @@ def get_season_for_month(month: int) -> dict[str, Any]:
 # 7. HEALTH ENDPOINT
 # ==================================================
 
-@app.get("/")
+@app.get("/", include_in_schema=False)
 def root():
-
-    return {
-        "message": "Pranav Matham Portfolio API",
-        "status": "running",
-        "documentation": "/docs"
-    }
+    return FileResponse(BASE_DIR / "index.html")
 
 
 @app.get("/api/health")
@@ -733,3 +732,61 @@ def submit_contact(
             "Thank you for reaching out!"
         )
     }
+
+    # ==================================================
+# 14. FRONTEND STATIC FILE SERVING
+# ==================================================
+
+# Serve folders containing portfolio assets.
+app.mount(
+    "/assets",
+    StaticFiles(directory=str(BASE_DIR / "assets")),
+    name="assets"
+)
+
+# Allow only public frontend file types from the project root.
+PUBLIC_EXTENSIONS = {
+    ".css",
+    ".js",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif",
+    ".svg",
+    ".ico",
+    ".pdf",
+    ".woff",
+    ".woff2",
+    ".ttf",
+    ".otf"
+}
+
+
+@app.get("/{asset_name}", include_in_schema=False)
+def serve_frontend_assets(asset_name: str):
+
+    # Prevent hidden files and path traversal.
+    if (
+        asset_name.startswith(".")
+        or "/" in asset_name
+        or "\\" in asset_name
+    ):
+        raise HTTPException(
+            status_code=404,
+            detail="File not found"
+        )
+
+    file_path = (BASE_DIR / asset_name).resolve()
+
+    if (
+        file_path.parent != BASE_DIR
+        or file_path.suffix.lower() not in PUBLIC_EXTENSIONS
+        or not file_path.is_file()
+    ):
+        raise HTTPException(
+            status_code=404,
+            detail="File not found"
+        )
+
+    return FileResponse(file_path)
